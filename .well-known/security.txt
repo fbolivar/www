@@ -1,0 +1,5 @@
+# https://securitytxt.org/
+Contact: mailto:soporte@fernandobolivar.app
+Expires: 2027-07-14T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://fernandobolivar.app/.well-known/security.txt
