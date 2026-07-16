@@ -47,9 +47,10 @@
      El HTML ya trae el valor final (SEO / no-JS / reduced-motion).
      Con motion permitido, animamos desde 0 al entrar en pantalla. */
   var counters = document.querySelectorAll('[data-count-to]');
+  // El separador de miles sigue el idioma de la página: es-CO → 1.000 · en-US → 1,000
+  var LOCALE = /^en/i.test(document.documentElement.lang || 'es') ? 'en-US' : 'es-CO';
   var formatNumber = function (n, group) {
-    // Separador de miles con estilo es-CO (punto)
-    return group ? Math.round(n).toLocaleString('es-CO') : String(Math.round(n));
+    return group ? Math.round(n).toLocaleString(LOCALE) : String(Math.round(n));
   };
   var runCounter = function (el) {
     var target = parseFloat(el.getAttribute('data-count-to'));
