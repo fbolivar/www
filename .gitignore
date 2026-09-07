@@ -26,3 +26,5 @@ node_modules/
 # Entorno local
 .env.local
 .env*.local
+
+.env*.local
