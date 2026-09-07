@@ -18,3 +18,7 @@ desktop.ini
 
 # Node
 node_modules/
+
+# Bundles generados por esbuild
+/diagnostia/*.js
+/diagnostia/*.js.map

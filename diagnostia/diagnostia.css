@@ -1,0 +1,231 @@
+/* ══════════════════════════════════════════════════════════════
+   DiagnostIA — estilos del módulo.
+   Se apoya en los tokens de /styles.css (paleta, tipografías, .wrap,
+   .btn, .section). Aquí solo vive lo propio de la herramienta.
+   ══════════════════════════════════════════════════════════════ */
+
+.wrap--narrow { max-width: 46rem; }
+
+/* ---------- Entrada ---------- */
+
+.dia-hero { padding-top: calc(var(--header-h) + clamp(2rem, 6vw, 4rem)); }
+
+.dia-title { font-size: clamp(2rem, 5vw, 3.1rem); max-width: 18ch; }
+
+.dia-lead {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: var(--slate);
+  max-width: 46ch;
+}
+
+.dia-facts {
+  list-style: none;
+  padding: 0;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0;
+  display: grid;
+  gap: .7rem;
+  max-width: 52ch;
+}
+.dia-facts li {
+  padding-left: 1.6rem;
+  position: relative;
+  color: var(--body);
+}
+.dia-facts li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 2px;
+  background: var(--teal);
+}
+.dia-facts strong { color: var(--navy); }
+
+.dia-subtitle { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-top: clamp(2rem, 5vw, 3rem); }
+
+.dia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.dia-card {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.4rem;
+}
+.dia-card h3 { font-size: 1.03rem; margin-bottom: .45rem; }
+.dia-card p { color: var(--slate); font-size: .95rem; margin: 0; }
+
+.dia-cta { display: grid; gap: .9rem; justify-items: start; }
+.dia-note { color: var(--slate); font-size: .92rem; max-width: 46ch; margin: 0; }
+
+.dia-standard {
+  margin-top: clamp(2.25rem, 5vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font-size: .87rem;
+  max-width: 60ch;
+}
+
+/* ---------- Cuestionario ---------- */
+
+.dia-questionnaire { padding-top: calc(var(--header-h) + 2rem); }
+
+.q-noscript {
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.q-progress { margin-bottom: 1.75rem; }
+
+.q-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: .6rem;
+  flex-wrap: wrap;
+}
+
+.q-progress-domain {
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.q-progress-count { color: var(--slate); font-size: .85rem; }
+
+.q-progress-track {
+  height: 5px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.q-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+  border-radius: 999px;
+  transition: width .35s var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-progress-fill { transition: none; }
+}
+
+.q-domain-intro {
+  color: var(--slate);
+  margin-bottom: 2rem;
+  font-size: 1.02rem;
+}
+
+.q-form { display: grid; gap: 1.5rem; }
+
+.q-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.2rem, 3vw, 1.75rem);
+  margin: 0;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.q-text {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  line-height: 1.3;
+  padding: 0;
+}
+
+.q-help {
+  color: var(--slate);
+  font-size: .9rem;
+  margin: .55rem 0 1.15rem;
+  line-height: 1.5;
+}
+
+.q-options { display: grid; gap: .55rem; }
+
+.q-option {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .8rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color .18s var(--ease), background .18s var(--ease);
+}
+.q-option:hover { border-color: var(--line-strong); background: var(--mist); }
+.q-option:has(.q-radio:checked) {
+  border-color: var(--blue);
+  background: var(--tint-blue);
+}
+.q-option:has(.q-radio:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .q-option { transition: none; }
+}
+
+/* «No sé» se ve distinto: es una respuesta legítima, no un descarte. */
+.q-option--unknown { border-style: dashed; }
+.q-option--unknown .q-option-text { color: var(--slate); font-style: italic; }
+
+.q-radio { margin-top: .28rem; accent-color: var(--blue); flex: none; }
+.q-option-text { line-height: 1.45; }
+
+.q-nav {
+  display: flex;
+  gap: .8rem;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+.q-nav .btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Barra de perfiles (solo desarrollo) ---------- */
+
+.dev-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem .9rem;
+  background: var(--navy);
+  border-top: 2px dashed var(--teal);
+}
+.dev-bar-label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.dev-profile {
+  font: inherit;
+  font-size: .8rem;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-dk);
+  background: var(--navy2);
+  color: var(--text);
+  cursor: pointer;
+}
+.dev-profile:hover { border-color: var(--teal); }
