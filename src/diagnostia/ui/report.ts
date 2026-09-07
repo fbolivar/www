@@ -24,6 +24,25 @@ interface ReportPayload {
   readonly narrative: Narrative | null;
 }
 
+/**
+ * Aviso de que el reporte tambien fue al correo. Solo aparece si el servidor
+ * confirmo el envio en esta misma sesion: prometer un correo que nunca salio
+ * es peor que no decir nada.
+ */
+function emailNotice(): HTMLElement | null {
+  let enviado: string | null = null;
+  try {
+    enviado = sessionStorage.getItem('diagnostia:correo-enviado');
+  } catch {
+    return null;
+  }
+  if (enviado !== 'si') return null;
+
+  return el('p', { class: 'rep-email-notice' }, [
+    'Te enviamos una copia de este reporte a tu correo. Guardala: el enlace es la unica forma de volver aqui.',
+  ]);
+}
+
 function levelBlock(score: ScoreResult): HTMLElement {
   const level = LEVELS.find((l) => l.id === score.globalLevel);
   return el('section', { class: `rep-level rep-level--${score.globalLevel}` }, [
@@ -173,7 +192,10 @@ export function mountReport(): void {
     .then((payload) => {
       clear(root);
       const narrative = el('section', { class: 'rep-section' });
-      root.append(levelBlock(payload.score), radarBlock(payload.score), risksBlock(payload.score), narrative, ctaBlock());
+      const aviso = emailNotice();
+      root.append(levelBlock(payload.score));
+      if (aviso !== null) root.append(aviso);
+      root.append(radarBlock(payload.score), risksBlock(payload.score), narrative, ctaBlock());
       mountNarrative(narrative, payload.id, payload.narrative);
     })
     .catch(() => {

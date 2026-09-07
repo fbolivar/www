@@ -12,6 +12,7 @@
     "verify": "npm run check && npm run check:esm && npm test"
   },
   "devDependencies": {
+    "@types/nodemailer": "^8.0.1",
     "@vercel/node": "^12.0.1",
     "esbuild": "^0.24.0",
     "jsdom": "^29.1.1",
@@ -21,6 +22,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^0.124.0",
     "@supabase/supabase-js": "^2.115.0",
+    "nodemailer": "^10.0.1",
     "zod": "^4.5.4"
   }
 }

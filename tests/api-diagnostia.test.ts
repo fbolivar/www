@@ -20,6 +20,7 @@ const saveDiagnosis = vi.fn(
 const saveNarrative = vi.fn(async () => undefined);
 const getDiagnosis = vi.fn();
 const generateNarrative = vi.fn();
+const sendReportEmail = vi.fn(async () => 'enviado');
 
 vi.mock('../src/diagnostia/db/repository.js', () => ({
   saveLead,
@@ -29,6 +30,8 @@ vi.mock('../src/diagnostia/db/repository.js', () => ({
 }));
 
 vi.mock('../src/diagnostia/ai/narrative.js', () => ({ generateNarrative }));
+
+vi.mock('../src/diagnostia/email/sender.js', () => ({ sendReportEmail }));
 
 const { default: diagnostico } = await import('../api/diagnostia/diagnostico.js');
 const { default: narrativa } = await import('../api/diagnostia/narrativa.js');
@@ -74,7 +77,7 @@ describe('POST /api/diagnostia/diagnostico', () => {
     await diagnostico(req({ body: VALID }), res);
 
     expect(captured.status).toBe(201);
-    expect(captured.body).toEqual({ id: 'diag-1' });
+    expect(captured.body).toEqual({ id: 'diag-1', emailSent: true });
     expect(saveLead).toHaveBeenCalledWith('ana@empresa.co');
   });
 
@@ -139,6 +142,37 @@ describe('POST /api/diagnostia/diagnostico', () => {
     const { res, captured } = mockRes();
     await diagnostico(req({ method: 'GET' }), res);
     expect(captured.status).toBe(405);
+  });
+
+  it('envia el reporte al correo del lead', async () => {
+    const { res, captured } = mockRes();
+    await diagnostico(req({ body: VALID }), res);
+
+    expect(sendReportEmail).toHaveBeenCalledOnce();
+    const [destinatario, , id] = sendReportEmail.mock.calls[0] as unknown as [string, unknown, string];
+    expect(destinatario).toBe('ana@empresa.co');
+    expect(id).toBe('diag-1');
+    expect(captured.body).toEqual({ id: 'diag-1', emailSent: true });
+  });
+
+  it('guarda el diagnostico aunque el correo falle', async () => {
+    sendReportEmail.mockResolvedValueOnce('fallido');
+    const { res, captured } = mockRes();
+    await diagnostico(req({ body: VALID }), res);
+
+    // El diagnostico esta guardado: el correo es un extra, no un requisito.
+    expect(saveDiagnosis).toHaveBeenCalledOnce();
+    expect(captured.status).toBe(201);
+    expect(captured.body).toEqual({ id: 'diag-1', emailSent: false });
+  });
+
+  it('no se cae si faltan las credenciales de correo', async () => {
+    sendReportEmail.mockResolvedValueOnce('sin-credenciales');
+    const { res, captured } = mockRes();
+    await diagnostico(req({ body: VALID }), res);
+
+    expect(captured.status).toBe(201);
+    expect(captured.body).toEqual({ id: 'diag-1', emailSent: false });
   });
 
   it('no filtra el detalle del error al usuario', async () => {

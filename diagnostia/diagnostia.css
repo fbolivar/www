@@ -383,3 +383,12 @@
 .dia-legal ul { display: grid; gap: .45rem; padding-left: 1.2rem; }
 .dia-legal-meta { color: var(--slate); font-size: .88rem; font-family: var(--font-mono); }
 .dia-legal-back { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+
+.rep-email-notice {
+  margin: -1.5rem 0 clamp(2rem, 5vw, 3rem);
+  padding: .85rem 1.1rem;
+  background: var(--tint-teal);
+  border-radius: var(--radius-sm);
+  color: #04735E;
+  font-size: .92rem;
+}

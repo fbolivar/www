@@ -109,6 +109,9 @@ export function mountCapture(): void {
   );
 }
 
+/** Lo lee el reporte para decir, sin mentir, si el correo salio. */
+export const EMAIL_FLAG_KEY = 'diagnostia:correo-enviado';
+
 async function send(email: string, answers: Record<string, string>): Promise<string> {
   const response = await fetch('/api/diagnostia/diagnostico', {
     method: 'POST',
@@ -128,5 +131,13 @@ async function send(email: string, answers: Record<string, string>): Promise<str
   if (typeof payload !== 'object' || payload === null || !('id' in payload)) {
     throw new Error('Respuesta inesperada del servidor');
   }
+
+  const enviado = (payload as { emailSent?: unknown }).emailSent === true;
+  try {
+    sessionStorage.setItem(EMAIL_FLAG_KEY, enviado ? 'si' : 'no');
+  } catch {
+    // Sin almacenamiento el reporte simplemente no menciona el correo.
+  }
+
   return String((payload as { id: unknown }).id);
 }
