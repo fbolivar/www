@@ -1,3 +1,3 @@
-import { mountQuestionnaire } from '../questionnaire';
+import { mountQuestionnaire } from '../questionnaire.js';
 
 mountQuestionnaire();

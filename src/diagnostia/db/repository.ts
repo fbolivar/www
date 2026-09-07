@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import type { AnswerMap, DiagnosisResult, Narrative, ScoreResult } from '../types';
+import type { AnswerMap, DiagnosisResult, Narrative, ScoreResult } from '../types.js';
 
 /**
  * Única puerta a la base de datos.

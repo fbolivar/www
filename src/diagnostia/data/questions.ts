@@ -1,12 +1,12 @@
-import type { Question } from '../types';
-import { DOMAINS } from './config';
-import { IDENTIDAD } from './domains/identidad';
-import { DISPOSITIVOS } from './domains/dispositivos';
-import { RED } from './domains/red';
-import { DATOS } from './domains/datos';
-import { CORREO } from './domains/correo';
-import { CONTINUIDAD } from './domains/continuidad';
-import { PERSONAS } from './domains/personas';
+import type { Question } from '../types.js';
+import { DOMAINS } from './config.js';
+import { IDENTIDAD } from './domains/identidad.js';
+import { DISPOSITIVOS } from './domains/dispositivos.js';
+import { RED } from './domains/red.js';
+import { DATOS } from './domains/datos.js';
+import { CORREO } from './domains/correo.js';
+import { CONTINUIDAD } from './domains/continuidad.js';
+import { PERSONAS } from './domains/personas.js';
 
 /**
  * Banco completo, en el orden en que se presenta el cuestionario.

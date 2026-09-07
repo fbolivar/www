@@ -1,4 +1,4 @@
-import type { Domain, LevelDefinition } from '../types';
+import type { Domain, LevelDefinition } from '../types.js';
 
 /* Orden canónico: define el orden del cuestionario y los ejes del radar. */
 export const DOMAINS: readonly Domain[] = [

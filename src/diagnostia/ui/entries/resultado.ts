@@ -1,3 +1,3 @@
-import { mountReport } from '../report';
+import { mountReport } from '../report.js';
 
 mountReport();

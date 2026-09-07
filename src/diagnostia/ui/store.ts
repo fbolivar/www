@@ -1,5 +1,5 @@
-import type { AnswerMap } from '../types';
-import { prunedAnswers } from '../scoring';
+import type { AnswerMap } from '../types.js';
+import { prunedAnswers } from '../scoring/index.js';
 
 /**
  * Estado del cuestionario, persistido en sessionStorage.

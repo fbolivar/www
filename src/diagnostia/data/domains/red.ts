@@ -1,4 +1,4 @@
-import type { Question } from '../../types';
+import type { Question } from '../../types.js';
 
 export const RED: readonly Question[] = [
   {

@@ -1,8 +1,8 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod';
-import type { Narrative, ScoreResult } from '../types';
-import { DOMAINS, LEVELS } from '../data/config';
+import type { Narrative, ScoreResult } from '../types.js';
+import { DOMAINS, LEVELS } from '../data/config.js';
 
 /**
  * La IA interpreta y redacta; nunca calcula.

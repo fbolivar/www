@@ -1,5 +1,5 @@
-import type { DomainScore } from '../types';
-import { DOMAINS } from '../data/config';
+import type { DomainScore } from '../types.js';
+import { DOMAINS } from '../data/config.js';
 
 /**
  * Radar de los siete dominios, en SVG generado a mano.

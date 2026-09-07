@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
-import { mountQuestionnaire } from './questionnaire';
-import { buildPages } from './pages';
-import { QUESTIONS } from '../data/questions';
+import { mountQuestionnaire } from './questionnaire.js';
+import { buildPages } from './pages.js';
+import { QUESTIONS } from '../data/questions.js';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

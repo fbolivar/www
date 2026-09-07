@@ -1,7 +1,7 @@
-import { buildPages, isPageComplete, totalVisibleQuestions, type Page } from './pages';
-import { clear, el, mustFind, setWidthPercent } from './dom';
-import { questionCard } from './question-card';
-import { createStore, type Store } from './store';
+import { buildPages, isPageComplete, totalVisibleQuestions, type Page } from './pages.js';
+import { clear, el, mustFind, setWidthPercent } from './dom.js';
+import { questionCard } from './question-card.js';
+import { createStore, type Store } from './store.js';
 
 /** A dónde va el usuario cuando termina de responder. */
 const CAPTURE_URL = '/diagnostia/reporte';

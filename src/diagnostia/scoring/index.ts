@@ -8,12 +8,12 @@ import type {
   Risk,
   ScoreResult,
   SeverityId,
-} from '../types';
-import { DOMAINS, LEVELS, TOP_RISKS_COUNT } from '../data/config';
-import { QUESTIONS } from '../data/questions';
-import { applicableQuestions } from './applicability';
+} from '../types.js';
+import { DOMAINS, LEVELS, TOP_RISKS_COUNT } from '../data/config.js';
+import { QUESTIONS } from '../data/questions.js';
+import { applicableQuestions } from './applicability.js';
 
-export { isApplicable, applicableQuestions, prunedAnswers } from './applicability';
+export { isApplicable, applicableQuestions, prunedAnswers } from './applicability.js';
 
 /** Peso por defecto de una pregunta dentro de su dominio. */
 const DEFAULT_QUESTION_WEIGHT = 1;

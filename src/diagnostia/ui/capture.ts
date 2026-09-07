@@ -1,6 +1,6 @@
-import { createStore } from './store';
-import { pendingQuestions } from './pages';
-import { el, mustFind } from './dom';
+import { createStore } from './store.js';
+import { pendingQuestions } from './pages.js';
+import { el, mustFind } from './dom.js';
 
 /**
  * Captura del correo antes de mostrar el reporte.

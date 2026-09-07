@@ -1,3 +1,3 @@
-import { mountCapture } from '../capture';
+import { mountCapture } from '../capture.js';
 
 mountCapture();

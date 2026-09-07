@@ -1,5 +1,5 @@
-import type { AnswerMap, Question } from '../types';
-import { QUESTIONS, QUESTIONS_BY_ID } from '../data/questions';
+import type { AnswerMap, Question } from '../types.js';
+import { QUESTIONS, QUESTIONS_BY_ID } from '../data/questions.js';
 
 /**
  * ¿Se le debe mostrar esta pregunta a alguien que ha respondido `answers`?

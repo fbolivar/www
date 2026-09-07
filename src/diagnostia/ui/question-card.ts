@@ -1,5 +1,5 @@
-import type { AnswerMap, Question } from '../types';
-import { el } from './dom';
+import type { AnswerMap, Question } from '../types.js';
+import { el } from './dom.js';
 
 /**
  * Una pregunta: enunciado situacional, subtítulo educativo y la escalera de

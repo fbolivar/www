@@ -1,7 +1,7 @@
-import type { Narrative, ScoreResult, SeverityId } from '../types';
-import { DOMAINS, LEVELS } from '../data/config';
-import { clear, el, mustFind, setWidthPercent } from './dom';
-import { radarChart } from './radar';
+import type { Narrative, ScoreResult, SeverityId } from '../types.js';
+import { DOMAINS, LEVELS } from '../data/config.js';
+import { clear, el, mustFind, setWidthPercent } from './dom.js';
+import { radarChart } from './radar.js';
 
 /**
  * El reporte.

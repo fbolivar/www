@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { AnswerMap, Question } from '../types';
-import { DOMAINS } from '../data/config';
-import { QUESTIONS, validateQuestionBank } from '../data/questions';
-import { TEST_PROFILES } from '../data/profiles';
-import { applicableQuestions, calculateScores, levelFor, prunedAnswers } from './index';
+import type { AnswerMap, Question } from '../types.js';
+import { DOMAINS } from '../data/config.js';
+import { QUESTIONS, validateQuestionBank } from '../data/questions.js';
+import { TEST_PROFILES } from '../data/profiles.js';
+import { applicableQuestions, calculateScores, levelFor, prunedAnswers } from './index.js';
 
 /** Responde todas las preguntas visibles con la opción del peldaño `rung`. */
 function answerEveryQuestion(rung: number): AnswerMap {

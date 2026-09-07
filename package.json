@@ -7,7 +7,9 @@
     "dev:build": "esbuild src/diagnostia/ui/entries/*.ts --bundle --format=esm --sourcemap --target=es2020 --define:process.env.NODE_ENV=\\\"development\\\" --outdir=diagnostia --watch",
     "check": "tsc --noEmit",
     "test": "vitest run",
-    "seed:sql": "node scripts/generate-seed.mjs > supabase/seed.sql"
+    "seed:sql": "node scripts/generate-seed.mjs > supabase/seed.sql",
+    "check:esm": "node scripts/check-esm.mjs",
+    "verify": "npm run check && npm run check:esm && npm test"
   },
   "devDependencies": {
     "@vercel/node": "^12.0.1",

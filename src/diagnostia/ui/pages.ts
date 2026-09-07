@@ -1,6 +1,6 @@
-import type { AnswerMap, Domain, Question } from '../types';
-import { DOMAINS } from '../data/config';
-import { applicableQuestions } from '../scoring';
+import type { AnswerMap, Domain, Question } from '../types.js';
+import { DOMAINS } from '../data/config.js';
+import { applicableQuestions } from '../scoring/index.js';
 
 /** Cuántas preguntas caben en una pantalla sin abrumar. */
 const QUESTIONS_PER_PAGE = 3;

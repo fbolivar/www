@@ -1,4 +1,4 @@
-import type { AnswerMap, LevelId } from '../types';
+import type { AnswerMap, LevelId } from '../types.js';
 
 /**
  * Perfiles simulados de empresas colombianas típicas.

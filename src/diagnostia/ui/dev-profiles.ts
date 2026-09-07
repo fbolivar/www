@@ -1,6 +1,6 @@
-import { TEST_PROFILES } from '../data/profiles';
-import { el } from './dom';
-import type { Store } from './store';
+import { TEST_PROFILES } from '../data/profiles.js';
+import { el } from './dom.js';
+import type { Store } from './store.js';
 
 /**
  * Selector de perfiles de prueba, solo en desarrollo.
