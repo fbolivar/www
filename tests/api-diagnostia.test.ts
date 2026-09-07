@@ -1,7 +1,14 @@
+/*
+ * Tests de las API routes.
+ *
+ * Viven fuera de `api/` a propósito: Vercel convierte en función pública
+ * TODO archivo dentro de esa carpeta, tests incluidos. Tenerlos ahí publicaba
+ * un endpoint /api/diagnostia/api.test en cada despliegue.
+ */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { TEST_PROFILES } from '../../src/diagnostia/data/profiles.js';
-import type { AnswerMap, ScoreResult } from '../../src/diagnostia/types.js';
+import { TEST_PROFILES } from '../src/diagnostia/data/profiles.js';
+import type { AnswerMap, ScoreResult } from '../src/diagnostia/types.js';
 
 /* La base y el modelo se simulan: aquí se prueba el contrato de las rutas,
    no Supabase ni Anthropic. */
@@ -14,18 +21,18 @@ const saveNarrative = vi.fn(async () => undefined);
 const getDiagnosis = vi.fn();
 const generateNarrative = vi.fn();
 
-vi.mock('../../src/diagnostia/db/repository.js', () => ({
+vi.mock('../src/diagnostia/db/repository.js', () => ({
   saveLead,
   saveDiagnosis,
   saveNarrative,
   getDiagnosis,
 }));
 
-vi.mock('../../src/diagnostia/ai/narrative.js', () => ({ generateNarrative }));
+vi.mock('../src/diagnostia/ai/narrative.js', () => ({ generateNarrative }));
 
-const { default: diagnostico } = await import('./diagnostico.js');
-const { default: narrativa } = await import('./narrativa.js');
-const { default: reporte } = await import('./reporte.js');
+const { default: diagnostico } = await import('../api/diagnostia/diagnostico.js');
+const { default: narrativa } = await import('../api/diagnostia/narrativa.js');
+const { default: reporte } = await import('../api/diagnostia/reporte.js');
 
 interface Captured {
   status: number;

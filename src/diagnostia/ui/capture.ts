@@ -51,15 +51,17 @@ export function mountCapture(): void {
   const form = el('form', { class: 'cap-form', novalidate: true }, [
     el('label', { class: 'cap-label', for: 'cap-email' }, ['Tu correo']),
     email,
+    // El texto va dentro de un único span: el label es flex, así que cada hijo
+    // suelto se convertiría en una columna y la frase se partiría en tres.
     el('label', { class: 'cap-consent', for: 'cap-consent' }, [
       consent,
-      el('span', {}, [
+      el('span', { class: 'cap-consent-text' }, [
         'Autorizo el tratamiento de mis datos personales conforme a la ',
+        el('a', { href: '/diagnostia/privacidad', target: '_blank', rel: 'noopener' }, [
+          'política de tratamiento de datos',
+        ]),
+        ' (Ley 1581 de 2012).',
       ]),
-      el('a', { href: '/diagnostia/privacidad', target: '_blank', rel: 'noopener' }, [
-        'política de tratamiento de datos',
-      ]),
-      el('span', {}, [' (Ley 1581 de 2012).']),
     ]),
     status,
     submit,

@@ -260,6 +260,8 @@
   cursor: pointer;
 }
 .cap-check { margin-top: .25rem; accent-color: var(--blue); flex: none; }
+/* El texto fluye como un parrafo; el enlace no debe romper la linea. */
+.cap-consent-text { flex: 1 1 auto; min-width: 0; }
 
 .cap-status { font-size: .9rem; color: var(--slate); margin: 0; }
 .cap-status--error { color: #B3261E; font-weight: 600; }

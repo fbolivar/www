@@ -1,0 +1,9 @@
+# Nada de esto debe subir a Vercel.
+# En particular, cualquier archivo dentro de api/ se convierte en un endpoint
+# publico: los tests viven en tests/ por eso, y aqui queda la segunda barrera.
+*.test.ts
+tests/
+scripts/
+supabase/
+node_modules/
+.env.local
