@@ -97,6 +97,12 @@ export interface Question {
   readonly options: readonly QuestionOption[];
   /** Importancia relativa dentro del dominio. Por defecto 1. */
   readonly weight?: number;
+  /**
+   * `false` en preguntas de contexto que solo sirven para ramificar
+   * (tamaño del equipo, dónde viven los sistemas). No suman al puntaje:
+   * describen la operación, no su madurez.
+   */
+  readonly scored?: false;
   readonly showIf?: readonly ShowIfRule[];
   readonly risk?: QuestionRisk;
 }
