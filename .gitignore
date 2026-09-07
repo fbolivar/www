@@ -15,3 +15,16 @@ desktop.ini
 *.log
 
 .vercel
+
+# Node
+node_modules/
+
+# Bundles generados por esbuild
+/diagnostia/*.js
+/diagnostia/*.js.map
+
+# Entorno local
+.env.local
+.env*.local
+
+.env*.local

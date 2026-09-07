@@ -60,3 +60,62 @@ Luego apunta el dominio `fernandobolivar.app` al proyecto en Vercel.
 - La CSP no usa `'unsafe-inline'`: CSS y JS van en archivos externos.
 - Three.js es first-party (`/vendor/`), por eso `script-src 'self'` es suficiente.
 - Objetivo: A/A+ en https://securityheaders.com y Lighthouse ≥ 90.
+
+---
+
+## DiagnostIA (`/diagnostia`)
+
+Autodiagnóstico gratuito de ciberseguridad para PYMES. Vive dentro de este
+mismo sitio, bajo `/diagnostia`, y comparte dominio, marca y despliegue.
+
+### Estructura
+
+```
+diagnostia/                 Páginas (HTML estático) y estilos del módulo
+src/diagnostia/
+  types.ts                  Tipos del dominio: fuente única de verdad
+  data/                     Banco de preguntas, dominios, niveles, perfiles
+  scoring/                  Motor determinístico + tests
+  ui/                       Cuestionario, captura, reporte, radar
+  db/repository.ts          Única puerta a Supabase (solo servidor)
+  ai/narrative.ts           Narrativa con Claude, validada con Zod
+api/diagnostia/             Funciones de Vercel: diagnóstico, reporte, narrativa
+supabase/migrations/        Esquema + RLS
+supabase/seed.sql           Datos de desarrollo (generado)
+```
+
+### Desarrollo
+
+```bash
+npm install
+npm run dev:build   # compila los bundles y queda observando cambios
+npx serve .         # sirve el sitio en otra terminal
+```
+
+En desarrollo aparece una barra inferior con los cuatro perfiles de prueba
+para saltar directo al reporte. Ese código no entra al bundle de producción.
+
+```bash
+npm test        # 54 tests: scoring, cuestionario y API routes
+npm run check   # TypeScript en modo estricto
+npm run build   # bundles de producción
+npm run seed:sql   # regenera supabase/seed.sql desde los perfiles
+```
+
+### Variables de entorno
+
+Ver `.env.local.example`. Las tres son **solo de servidor**: `SUPABASE_URL`,
+`SUPABASE_SERVICE_ROLE_KEY` y `ANTHROPIC_API_KEY`. Se configuran en Vercel
+(Project Settings → Environment Variables). La service role key omite RLS por
+diseño: trátala como credencial de administrador de base de datos.
+
+### Decisiones que conviene no deshacer sin pensarlo
+
+- **El scoring es determinístico y vive en el servidor.** El navegador manda
+  respuestas, no puntajes. La IA interpreta y redacta; nunca calcula.
+- **Nada de atributos `style` en el markup generado.** La CSP del sitio no
+  incluye `'unsafe-inline'` en `style-src`. Usa `setWidthPercent()`.
+- **Nada de librerías externas en el cliente.** `script-src 'self'` y sin build
+  de framework: por eso el radar es SVG propio y el estado no usa Zustand.
+- **El banco de preguntas es contenido, no código.** Ajustar una pregunta no
+  debería tocar ningún componente.
