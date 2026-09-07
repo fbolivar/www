@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { mountQuestionnaire } from './questionnaire';
 import { buildPages } from './pages';
 import { QUESTIONS } from '../data/questions';
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function setup(): HTMLElement {
   sessionStorage.clear();
@@ -122,6 +125,25 @@ describe('cuestionario', () => {
       const dominios = new Set(page.questions.map((q) => q.domain));
       expect(dominios.size).toBe(1);
       expect([...dominios][0]).toBe(page.domain.id);
+    }
+  });
+
+  it('aplica el ancho de la barra por CSSOM, no como atributo de markup', () => {
+    // La CSP del sitio declara style-src 'self' sin 'unsafe-inline': fijar
+    // style="width:40%" con setAttribute queda bloqueado y la barra se vería
+    // siempre vacía en producción. Escribirlo por CSSOM sí está permitido.
+    const root = setup();
+    expect(root.querySelector<HTMLElement>('.q-progress-fill')?.style.width).toMatch(/^\d+%$/);
+  });
+
+  it('ningún componente pasa un atributo style a el()', () => {
+    const dir = dirname(fileURLToPath(import.meta.url));
+    const sources = readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+    expect(sources.length).toBeGreaterThan(0);
+
+    for (const file of sources) {
+      const code = readFileSync(join(dir, file), 'utf8');
+      expect(code, `${file} pasa un atributo style, que la CSP bloquea`).not.toMatch(/style:\s/);
     }
   });
 

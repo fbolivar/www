@@ -29,6 +29,18 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   return node;
 }
 
+/**
+ * Fija el ancho de una barra por CSSOM, no por atributo `style`.
+ *
+ * La CSP del sitio declara `style-src 'self'` sin `'unsafe-inline'`, así que
+ * un atributo `style="width:40%"` quedaría bloqueado en producción y la barra
+ * se vería siempre vacía. Escribir la propiedad desde JavaScript no pasa por
+ * esa restricción.
+ */
+export function setWidthPercent(node: HTMLElement, percent: number): void {
+  node.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+}
+
 export function clear(node: Element): void {
   while (node.firstChild) node.removeChild(node.firstChild);
 }

@@ -1,6 +1,6 @@
 import type { Narrative, ScoreResult, SeverityId } from '../types';
 import { DOMAINS, LEVELS } from '../data/config';
-import { clear, el, mustFind } from './dom';
+import { clear, el, mustFind, setWidthPercent } from './dom';
 import { radarChart } from './radar';
 
 /**
@@ -43,15 +43,15 @@ function radarBlock(score: ScoreResult): HTMLElement {
   const rows = score.domainScores
     .slice()
     .sort((a, b) => a.score - b.score)
-    .map((d) =>
-      el('li', { class: 'rep-domain' }, [
+    .map((d) => {
+      const fill = el('span', { class: `rep-domain-fill rep-domain-fill--${d.level}` });
+      setWidthPercent(fill, d.score);
+      return el('li', { class: 'rep-domain' }, [
         el('span', { class: 'rep-domain-name' }, [domainName.get(d.domain) ?? d.domain]),
-        el('span', { class: 'rep-domain-bar' }, [
-          el('span', { class: `rep-domain-fill rep-domain-fill--${d.level}`, style: `width:${d.score}%` }),
-        ]),
+        el('span', { class: 'rep-domain-bar' }, [fill]),
         el('span', { class: 'rep-domain-score' }, [String(d.score)]),
-      ]),
-    );
+      ]);
+    });
 
   return el('section', { class: 'rep-section' }, [
     el('h2', {}, ['Tu radar por dominios']),

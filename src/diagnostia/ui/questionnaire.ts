@@ -1,5 +1,5 @@
 import { buildPages, isPageComplete, totalVisibleQuestions, type Page } from './pages';
-import { clear, el, mustFind } from './dom';
+import { clear, el, mustFind, setWidthPercent } from './dom';
 import { questionCard } from './question-card';
 import { createStore, type Store } from './store';
 
@@ -9,6 +9,9 @@ const CAPTURE_URL = '/diagnostia/reporte';
 function progressBar(page: Page, pageIndex: number, pages: readonly Page[], total: number) {
   const last = page.firstQuestionNumber + page.questions.length - 1;
   const percent = Math.round((last / Math.max(total, 1)) * 100);
+
+  const fill = el('span', { class: 'q-progress-fill' });
+  setWidthPercent(fill, percent);
 
   return el('div', { class: 'q-progress' }, [
     el('div', { class: 'q-progress-head' }, [
@@ -26,7 +29,7 @@ function progressBar(page: Page, pageIndex: number, pages: readonly Page[], tota
       'aria-valuemin': 0,
       'aria-valuemax': 100,
       'aria-label': `Paso ${pageIndex + 1} de ${pages.length}`,
-    }, [el('span', { class: 'q-progress-fill', style: `width:${percent}%` })]),
+    }, [fill]),
   ]);
 }
 
