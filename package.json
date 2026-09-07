@@ -6,12 +6,19 @@
     "build": "esbuild src/diagnostia/ui/entries/*.ts --bundle --format=esm --minify --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --outdir=diagnostia",
     "dev:build": "esbuild src/diagnostia/ui/entries/*.ts --bundle --format=esm --sourcemap --target=es2020 --define:process.env.NODE_ENV=\\\"development\\\" --outdir=diagnostia --watch",
     "check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed:sql": "node scripts/generate-seed.mjs > supabase/seed.sql"
   },
   "devDependencies": {
+    "@vercel/node": "^12.0.1",
     "esbuild": "^0.24.0",
     "jsdom": "^29.1.1",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.124.0",
+    "@supabase/supabase-js": "^2.115.0",
+    "zod": "^4.5.4"
   }
 }
