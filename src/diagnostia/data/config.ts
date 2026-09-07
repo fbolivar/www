@@ -42,26 +42,32 @@ export const DOMAINS: readonly Domain[] = [
 /**
  * Umbrales de nivel. Ordenados de mayor a menor: el motor toma el primero
  * cuyo `min` alcanza el puntaje.
+ *
+ * Están alineados con la escalera de madurez de las preguntas: responder
+ * siempre el primer peldaño da 0, el segundo 33, el tercero 67 y el cuarto
+ * 100. Cada umbral cae justo debajo de su peldaño, de modo que un puntaje
+ * se puede explicar sin recurrir al motor: "contestaste sobre todo el
+ * segundo nivel" equivale a "vulnerable".
  */
 export const LEVELS: readonly LevelDefinition[] = [
   {
     id: 'maduro',
     name: 'Maduro',
-    min: 80,
+    min: 75,
     summary:
       'La seguridad está gestionada, no improvisada. Quedan brechas puntuales que conviene cerrar antes de que se vuelvan costumbre.',
   },
   {
     id: 'en_desarrollo',
     name: 'En desarrollo',
-    min: 60,
+    min: 50,
     summary:
       'Hay buenas prácticas funcionando, pero dependen de personas y no de procesos. Formalizarlas es lo que hace la diferencia.',
   },
   {
     id: 'vulnerable',
     name: 'Vulnerable',
-    min: 40,
+    min: 25,
     summary:
       'Existen protecciones básicas, aunque insuficientes frente a los ataques que hoy afectan a empresas de tu tamaño.',
   },
